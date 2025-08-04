@@ -1,0 +1,65 @@
+classDiagram
+    %% Core Classes - Minimal Implementation for Interview
+    
+    class Player {
+        <<interface>>
+        +GetMove(board: *Board) Position
+        +GetSymbol() Symbol
+        +GetName() string
+    }
+    
+    class HumanPlayer {
+        -name: string
+        -symbol: Symbol
+        +GetMove(board: *Board) Position
+        +GetSymbol() Symbol
+        +GetName() string
+    }
+    
+    class Game {
+        -board: *Board
+        -players: []Player
+        -currentTurn: int
+        +Start()
+        +Play()
+        +IsOver() bool
+    }
+    
+    class Board {
+        -grid: [][]Symbol
+        -size: int
+        +PlaceMove(pos: Position, symbol: Symbol) error
+        +IsFull() bool
+        +CheckWin(symbol: Symbol) bool
+        +Display()
+        -isValidPosition(pos: Position) bool
+        -checkLine(startRow, startCol, deltaRow, deltaCol: int, symbol: Symbol) bool
+    }
+    
+    class Position {
+        +Row: int
+        +Col: int
+    }
+    
+    class Symbol {
+        <<enumeration>>
+        X: "X"
+        O: "O"
+        Empty: " "
+    }
+    
+    %% Relationships
+    Player <|.. HumanPlayer : implements
+    
+    Game "1" *-- "1" Board : has
+    Game "1" *-- "2" Player : has
+    
+    Board ..> Symbol : uses
+    Board ..> Position : uses
+    
+    HumanPlayer ..> Symbol : uses
+    
+    %% Flow annotations
+    note for Player "Strategy Pattern: Interface for different player types"
+    note for Game "Controller: Manages game flow and turn logic"
+    note for Board "Model: Handles board state and win detection"
